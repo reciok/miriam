@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta name="description" content="GymFlow — Registra y supera tus entrenamientos">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GymFlow">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <title>GymFlow</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- Splash / Loading -->
+  <div id="splash">
+    <div class="splash-logo">
+      <span class="splash-icon">⚡</span>
+      <span class="splash-name">GYMFLOW</span>
+    </div>
+    <div class="splash-bar"><div class="splash-progress"></div></div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app" class="hidden">
+    <!-- Sidebar Nav (desktop) -->
+    <nav id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">GYMFLOW</span>
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">▦</span>
+          <span class="nav-label">Dashboard</span>
+        </li>
+        <li class="nav-item" data-view="routines">
+          <span class="nav-icon">◈</span>
+          <span class="nav-label">Rutinas</span>
+        </li>
+        <li class="nav-item" data-view="train">
+          <span class="nav-icon">◉</span>
+          <span class="nav-label">Entrenar</span>
+        </li>
+        <li class="nav-item" data-view="history">
+          <span class="nav-icon">◷</span>
+          <span class="nav-label">Historial</span>
+        </li>
+        <li class="nav-item" data-view="progress">
+          <span class="nav-icon">◬</span>
+          <span class="nav-label">Progreso</span>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="streak-badge" id="sidebar-streak">
+          <span class="streak-fire">🔥</span>
+          <span id="streak-count">0</span>
+          <span class="streak-label">racha</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+      <!-- Views -->
+      <div id="view-dashboard" class="view active"></div>
+      <div id="view-routines" class="view"></div>
+      <div id="view-train" class="view"></div>
+      <div id="view-history" class="view"></div>
+      <div id="view-progress" class="view"></div>
+    </main>
+
+    <!-- Bottom Nav (mobile) -->
+    <nav id="bottom-nav">
+      <button class="bnav-item active" data-view="dashboard">
+        <span class="bnav-icon">▦</span>
+        <span class="bnav-label">Inicio</span>
+      </button>
+      <button class="bnav-item" data-view="routines">
+        <span class="bnav-icon">◈</span>
+        <span class="bnav-label">Rutinas</span>
+      </button>
+      <button class="bnav-item train-btn" data-view="train">
+        <span class="bnav-icon">◉</span>
+        <span class="bnav-label">Entrenar</span>
+      </button>
+      <button class="bnav-item" data-view="history">
+        <span class="bnav-icon">◷</span>
+        <span class="bnav-label">Historial</span>
+      </button>
+      <button class="bnav-item" data-view="progress">
+        <span class="bnav-icon">◬</span>
+        <span class="bnav-label">Progreso</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Global Modal -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-box">
+      <div id="modal-header">
+        <h2 id="modal-title"></h2>
+        <button id="modal-close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+      <div id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <!-- Confirm Dialog -->
+  <div id="confirm-overlay" class="hidden">
+    <div id="confirm-box">
+      <p id="confirm-msg"></p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="btn-secondary">Cancelar</button>
+        <button id="confirm-ok" class="btn-danger">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Modules -->
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/routines.js"></script>
+  <script src="js/views/train.js"></script>
+  <script src="js/views/history.js"></script>
+  <script src="js/views/progress.js"></script>
+  <script src="js/seed-miriam.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
